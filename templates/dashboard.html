@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — NetGuard AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-text { background: linear-gradient(135deg, #2563eb, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0ea5e9); transition: all 0.3s ease; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,0.08); }
+    .sidebar-link { transition: all 0.2s ease; }
+    .sidebar-link:hover { background: #eff6ff; color: #2563eb; }
+    .sidebar-link.active { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: white; }
+    .fade-in { animation: fadeIn 0.5s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse-dot { animation: pulseDot 2s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white border-r border-gray-100 min-h-screen flex flex-col fixed left-0 top-0 z-40">
+    <div class="p-6 border-b border-gray-100">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <span class="text-lg font-bold gradient-text">NetGuard AI</span>
+      </a>
+    </div>
+    <div class="p-4 border-b border-gray-100">
+      <div class="flex items-center gap-3 bg-blue-50 rounded-xl px-4 py-3">
+        <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-white font-bold text-sm">
+          {{ username[0].upper() }}
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-gray-800">{{ username }}</div>
+          <div class="text-xs text-gray-400">Analyst</div>
+        </div>
+      </div>
+    </div>
+    <nav class="p-4 flex-1 space-y-1">
+      <a href="/dashboard" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        Overview
+      </a>
+      <a href="/traffic" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        Traffic Classification
+      </a>
+      <a href="/ids" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        Intrusion Detection
+      </a>
+      <a href="/history" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        History
+      </a>
+    </nav>
+    <div class="p-4 border-t border-gray-100">
+      <a href="/logout" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 p-8">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8 fade-in">
+      <div>
+        <h1 class="text-2xl font-extrabold text-gray-900">Overview Dashboard</h1>
+        <p class="text-gray-500 text-sm mt-1">Welcome back, <span class="font-semibold text-blue-600">{{ username }}</span>. Here's your activity summary.</p>
+      </div>
+      <div class="flex items-center gap-2 bg-green-50 border border-green-200 rounded-xl px-4 py-2">
+        <div class="w-2 h-2 rounded-full bg-green-500 pulse-dot"></div>
+        <span class="text-xs text-green-700 font-semibold">System Online</span>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 shadow-sm fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 bg-blue-100 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <span class="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-lg font-semibold">Traffic</span>
+        </div>
+        <div class="text-3xl font-extrabold text-gray-900 mb-1">{{ total_traffic }}</div>
+        <div class="text-sm text-gray-500">Traffic Analyses</div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 shadow-sm fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 bg-cyan-100 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <span class="text-xs text-cyan-600 bg-cyan-50 px-2 py-1 rounded-lg font-semibold">IDS</span>
+        </div>
+        <div class="text-3xl font-extrabold text-gray-900 mb-1">{{ total_ids }}</div>
+        <div class="text-sm text-gray-500">IDS Analyses</div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 shadow-sm fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 bg-red-100 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <span class="text-xs text-red-600 bg-red-50 px-2 py-1 rounded-lg font-semibold">Attacks</span>
+        </div>
+        <div class="text-3xl font-extrabold text-gray-900 mb-1">{{ total_attacks }}</div>
+        <div class="text-sm text-gray-500">Attacks Detected</div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 shadow-sm fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 bg-emerald-100 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <span class="text-xs text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg font-semibold">Total</span>
+        </div>
+        <div class="text-3xl font-extrabold text-gray-900 mb-1">{{ total_traffic + total_ids }}</div>
+        <div class="text-sm text-gray-500">Total Predictions</div>
+      </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <a href="/traffic" class="card-hover bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-2xl p-8 block fade-in">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center">
+            <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900">Traffic Classification</h3>
+            <span class="text-xs text-blue-600 font-semibold">ISCX VPN-nonVPN Dataset</span>
+          </div>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed mb-5">Classify network flows into 25 application categories. Upload CSV or run real-time simulation with live updating charts.</p>
+        <div class="flex items-center justify-between">
+          <div class="flex gap-3">
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">XGBoost</span>
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">75.6% Acc</span>
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">25 Classes</span>
+          </div>
+          <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </div>
+      </a>
+      <a href="/ids" class="card-hover bg-gradient-to-br from-cyan-50 to-white border border-cyan-100 rounded-2xl p-8 block fade-in">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 bg-cyan-100 rounded-2xl flex items-center justify-center">
+            <svg class="w-7 h-7 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900">Intrusion Detection</h3>
+            <span class="text-xs text-cyan-600 font-semibold">CICIDS 2017 Dataset</span>
+          </div>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed mb-5">Detect 12 attack types including DDoS, PortScan, Brute Force, and DoS variants. Get real-time alerts and confidence scores.</p>
+        <div class="flex items-center justify-between">
+          <div class="flex gap-3">
+            <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full font-medium">XGBoost</span>
+            <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full font-medium">96.7% Acc</span>
+            <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full font-medium">12 Classes</span>
+          </div>
+          <svg class="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 fade-in">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-base font-bold text-gray-900">Recent Traffic Analyses</h3>
+          <a href="/history" class="text-xs text-blue-600 font-semibold hover:underline">View All</a>
+        </div>
+        {% if recent_traffic %}
+          <div class="space-y-3">
+            {% for row in recent_traffic %}
+            <div class="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-gray-800">{{ row['filename'] or 'Simulation' }}</div>
+                  <div class="text-xs text-gray-400">{{ row['mode'] }} · {{ row['total_rows'] }} rows</div>
+                </div>
+              </div>
+              <div class="text-xs text-gray-400">{{ row['timestamp'][:10] }}</div>
+            </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-10">
+            <div class="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <p class="text-sm text-gray-400">No traffic analyses yet.</p>
+            <a href="/traffic" class="text-xs text-blue-600 font-semibold mt-1 inline-block hover:underline">Start Analyzing</a>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 fade-in">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-base font-bold text-gray-900">Recent IDS Analyses</h3>
+          <a href="/history" class="text-xs text-blue-600 font-semibold hover:underline">View All</a>
+        </div>
+        {% if recent_ids %}
+          <div class="space-y-3">
+            {% for row in recent_ids %}
+            <div class="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-cyan-100 rounded-lg flex items-center justify-center">
+                  <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-gray-800">{{ row['filename'] or 'Simulation' }}</div>
+                  <div class="text-xs text-gray-400">{{ row['mode'] }} · {{ row['total_rows'] }} rows · <span class="text-red-500">{{ row['total_attacks'] }} attacks</span></div>
+                </div>
+              </div>
+              <div class="text-xs text-gray-400">{{ row['timestamp'][:10] }}</div>
+            </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-10">
+            <div class="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+            </div>
+            <p class="text-sm text-gray-400">No IDS analyses yet.</p>
+            <a href="/ids" class="text-xs text-blue-600 font-semibold mt-1 inline-block hover:underline">Start Analyzing</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

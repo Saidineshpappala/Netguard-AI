@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+routes/__pycache__/
+utils/__pycache__/
+
+.virtual_documents/
+.ipynb_checkpoints/
+
+*.db
+
+venv/
+.venv/
+
+models/xgb_model.pkl
+*.mp4

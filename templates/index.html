@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NetGuard AI — Network Traffic Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    .hero-gradient { background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 40%, #f0faf5 100%); }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.10); }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #3b82f6; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .pulse-ring { animation: pulseRing 2s infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.3); }
+      70% { box-shadow: 0 0 0 14px rgba(59,130,246,0); }
+      100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+    }
+    .float-anim { animation: floating 4s ease-in-out infinite; }
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+    .gradient-text { background: linear-gradient(135deg, #2563eb, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .feature-icon { transition: transform 0.3s ease; }
+    .card-hover:hover .feature-icon { transform: scale(1.15) rotate(-5deg); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0ea5e9); transition: all 0.3s ease; }
+    .btn-primary:hover { background: linear-gradient(135deg, #1d4ed8, #0284c7); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.35); }
+    .btn-outline { transition: all 0.3s ease; border: 2px solid #2563eb; color: #2563eb; }
+    .btn-outline:hover { background: #2563eb; color: white; transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight gradient-text">NetGuard AI</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" class="nav-link text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">Features</a>
+        <a href="#how-it-works" class="nav-link text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">How It Works</a>
+        <a href="#datasets" class="nav-link text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">Datasets</a>
+        <a href="#contact" class="nav-link text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/login" class="btn-outline px-5 py-2 rounded-xl text-sm font-semibold">Login</a>
+        <a href="/signup" class="btn-primary text-white px-5 py-2 rounded-xl text-sm font-semibold">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-gradient min-h-screen flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="space-y-8 fade-in-up">
+        <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-full px-4 py-2">
+          <span class="w-2 h-2 rounded-full bg-green-400 pulse-ring inline-block"></span>
+          <span class="text-blue-700 text-xs font-semibold tracking-wide">ML-Powered Network Intelligence</span>
+        </div>
+        <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight text-gray-900">
+          Detect. Classify.<br/>
+          <span class="gradient-text">Protect.</span>
+        </h1>
+        <p class="text-lg text-gray-500 leading-relaxed max-w-lg">
+          Real-time network traffic classification and intrusion detection powered by XGBoost trained on 3.5M+ network flows. Upload CSV or run live simulation.
+        </p>
+        <div class="flex items-center gap-4 flex-wrap">
+          <a href="/signup" class="btn-primary text-white px-8 py-4 rounded-2xl text-base font-semibold inline-flex items-center gap-2">
+            Start Analyzing
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <a href="#how-it-works" class="btn-outline px-8 py-4 rounded-2xl text-base font-semibold">See How It Works</a>
+        </div>
+        <div class="flex items-center gap-8 pt-4">
+          <div>
+            <div class="text-3xl font-extrabold gradient-text">25</div>
+            <div class="text-xs text-gray-500 mt-1">App Categories</div>
+          </div>
+          <div class="w-px h-10 bg-gray-200"></div>
+          <div>
+            <div class="text-3xl font-extrabold gradient-text">12</div>
+            <div class="text-xs text-gray-500 mt-1">Attack Types</div>
+          </div>
+          <div class="w-px h-10 bg-gray-200"></div>
+          <div>
+            <div class="text-3xl font-extrabold gradient-text">96.7%</div>
+            <div class="text-xs text-gray-500 mt-1">IDS Accuracy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Illustration -->
+      <div class="flex justify-center items-center float-anim">
+        <div class="relative w-full max-w-lg">
+          <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-cyan-50 rounded-3xl opacity-60 blur-2xl"></div>
+          <div class="relative bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-red-300"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-300"></div>
+                <div class="w-3 h-3 rounded-full bg-green-300"></div>
+              </div>
+              <div class="text-xs text-gray-400 font-mono">live_traffic.csv</div>
+            </div>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center justify-between bg-green-50 rounded-xl px-4 py-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                  <span class="text-sm font-medium text-gray-700">YOUTUBE</span>
+                </div>
+                <span class="text-xs text-green-600 font-semibold bg-green-100 px-2 py-1 rounded-lg">98.2% BENIGN</span>
+              </div>
+              <div class="flex items-center justify-between bg-blue-50 rounded-xl px-4 py-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                  <span class="text-sm font-medium text-gray-700">SSL / HTTPS</span>
+                </div>
+                <span class="text-xs text-blue-600 font-semibold bg-blue-100 px-2 py-1 rounded-lg">95.1% BENIGN</span>
+              </div>
+              <div class="flex items-center justify-between bg-red-50 rounded-xl px-4 py-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-red-500 pulse-ring"></div>
+                  <span class="text-sm font-medium text-gray-700">DoS Hulk</span>
+                </div>
+                <span class="text-xs text-red-600 font-semibold bg-red-100 px-2 py-1 rounded-lg">⚠ ATTACK</span>
+              </div>
+              <div class="flex items-center justify-between bg-green-50 rounded-xl px-4 py-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                  <span class="text-sm font-medium text-gray-700">DROPBOX</span>
+                </div>
+                <span class="text-xs text-green-600 font-semibold bg-green-100 px-2 py-1 rounded-lg">99.5% BENIGN</span>
+              </div>
+              <div class="flex items-center justify-between bg-orange-50 rounded-xl px-4 py-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-orange-500 pulse-ring"></div>
+                  <span class="text-sm font-medium text-gray-700">PortScan</span>
+                </div>
+                <span class="text-xs text-orange-600 font-semibold bg-orange-100 px-2 py-1 rounded-lg">⚠ ATTACK</span>
+              </div>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-4">
+              <div class="text-xs text-gray-400 mb-3 font-medium">Live Traffic Distribution</div>
+              <div class="space-y-2">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-gray-500 w-16">BENIGN</span>
+                  <div class="flex-1 bg-gray-200 rounded-full h-2">
+                    <div class="bg-green-400 h-2 rounded-full" style="width:72%"></div>
+                  </div>
+                  <span class="text-xs text-gray-500">72%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-gray-500 w-16">DoS</span>
+                  <div class="flex-1 bg-gray-200 rounded-full h-2">
+                    <div class="bg-red-400 h-2 rounded-full" style="width:18%"></div>
+                  </div>
+                  <span class="text-xs text-gray-500">18%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-gray-500 w-16">DDoS</span>
+                  <div class="flex-1 bg-gray-200 rounded-full h-2">
+                    <div class="bg-orange-400 h-2 rounded-full" style="width:10%"></div>
+                  </div>
+                  <span class="text-xs text-gray-500">10%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in-up">
+        <span class="text-blue-600 text-sm font-semibold tracking-widest uppercase">What We Offer</span>
+        <h2 class="text-4xl font-extrabold text-gray-900 mt-3">Two Powerful Dashboards</h2>
+        <p class="text-gray-500 mt-4 max-w-xl mx-auto">Analyze network flows and detect intrusions with ML models trained on industry-standard datasets.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card-hover bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-2xl p-7 fade-in-up">
+          <div class="feature-icon w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Traffic Classification</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Classify network flows into 25 application categories — YouTube, Skype, Gmail, Dropbox, Facebook and more using XGBoost with 75.6% accuracy.</p>
+        </div>
+        <div class="card-hover bg-gradient-to-br from-cyan-50 to-white border border-cyan-100 rounded-2xl p-7 fade-in-up">
+          <div class="feature-icon w-14 h-14 bg-cyan-100 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Intrusion Detection</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Detect 12 attack types — DDoS, PortScan, Brute Force, Bot, DoS variants, and Web Attacks with 96.7% XGBoost accuracy on CICIDS2017.</p>
+        </div>
+        <div class="card-hover bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 rounded-2xl p-7 fade-in-up">
+          <div class="feature-icon w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Real-Time Simulation</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Upload a simulation CSV and watch rows processed one by one with live charts and log entries updating every second automatically.</p>
+        </div>
+        <div class="card-hover bg-gradient-to-br from-violet-50 to-white border border-violet-100 rounded-2xl p-7 fade-in-up">
+          <div class="feature-icon w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">CSV Upload & Download</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Upload your own network flow CSV and download full prediction results with confidence scores, labels, and match status instantly.</p>
+        </div>
+        <div class="card-hover bg-gradient-to-br from-sky-50 to-white border border-sky-100 rounded-2xl p-7 fade-in-up">
+          <div class="feature-icon w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Prediction History</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Every prediction is stored per user. View complete analysis history filtered by dashboard type, date, and upload or simulation mode.</p>
+        </div>
+        <div class="card-hover bg-gradient-to-br from-teal-50 to-white border border-teal-100 rounded-2xl p-7 fade-in-up">
+          <div class="feature-icon w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Interactive Charts</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Dynamic pie charts, bar graphs, and distribution panels update live as predictions arrive during simulation mode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in-up">
+        <span class="text-blue-600 text-sm font-semibold tracking-widest uppercase">Workflow</span>
+        <h2 class="text-4xl font-extrabold text-gray-900 mt-3">How It Works</h2>
+        <p class="text-gray-500 mt-4 max-w-xl mx-auto">Three simple steps from upload to actionable insight.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card-hover bg-white rounded-2xl p-8 text-center border border-gray-100 shadow-sm fade-in-up">
+          <div class="w-16 h-16 btn-primary rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">1</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-3">Upload or Simulate</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Upload a CSV with network flow features or choose simulation mode to process rows one by one with real-time logs.</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-8 text-center border border-gray-100 shadow-sm fade-in-up">
+          <div class="w-16 h-16 btn-primary rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">2</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-3">ML Model Predicts</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">XGBoost processes each row through the same preprocessing pipeline from training — normalization, feature alignment, and prediction with confidence scores.</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-8 text-center border border-gray-100 shadow-sm fade-in-up">
+          <div class="w-16 h-16 btn-primary rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">3</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-3">View & Download</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">See predictions with live charts and attack alerts. Download full results as CSV. All predictions saved to your history automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Datasets -->
+  <section id="datasets" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in-up">
+        <span class="text-blue-600 text-sm font-semibold tracking-widest uppercase">Datasets</span>
+        <h2 class="text-4xl font-extrabold text-gray-900 mt-3">Trained on Industry Benchmarks</h2>
+        <p class="text-gray-500 mt-4 max-w-xl mx-auto">Both models trained on widely cited datasets used in network security research.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="card-hover bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-2xl p-8 fade-in-up">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900">ISCX VPN-nonVPN Dataset</h3>
+              <span class="text-xs text-blue-600 font-semibold">Traffic Classification</span>
+            </div>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">3.5M+ network flow records labeled across 87 application categories. Used to train the traffic classification model on top 25 application classes.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">3.5M+ Rows</span>
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">25 App Classes</span>
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">80 Features</span>
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">XGBoost 75.6%</span>
+          </div>
+        </div>
+        <div class="card-hover bg-gradient-to-br from-cyan-50 to-white border border-cyan-100 rounded-2xl p-8 fade-in-up">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900">CICIDS 2017 Dataset</h3>
+              <span class="text-xs text-cyan-600 font-semibold">Intrusion Detection</span>
+            </div>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">2.8M+ records across 8 CSV files capturing Monday to Friday traffic with labeled benign and attack flows from the Canadian Institute for Cybersecurity.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full font-medium">2.8M+ Rows</span>
+            <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full font-medium">12 Attack Types</span>
+            <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full font-medium">78 Features</span>
+            <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full font-medium">XGBoost 96.7%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-6 text-center fade-in-up">
+      <span class="text-blue-600 text-sm font-semibold tracking-widest uppercase">Contact</span>
+      <h2 class="text-4xl font-extrabold text-gray-900 mt-3 mb-4">Get In Touch</h2>
+      <p class="text-gray-500 mb-10">Questions about the system or the research? Reach out below.</p>
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-10 text-left space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400 font-medium">Developer</div>
+            <div class="text-gray-800 font-semibold">RAHUL</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400 font-medium">Email</div>
+            <div class="text-gray-800 font-semibold">rahulmandalapu@gmail.com</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400 font-medium">Institution</div>
+            <div class="text-gray-800 font-semibold">SRM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-100 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <span class="text-sm font-bold gradient-text">NetGuard AI</span>
+      </div>
+      <p class="text-xs text-gray-400">ML-Based Network Traffic Classification and Intrusion Detection System</p>
+      <div class="flex gap-5">
+        <a href="/login" class="text-xs text-gray-400 hover:text-blue-600 transition-colors">Login</a>
+        <a href="/signup" class="text-xs text-gray-400 hover:text-blue-600 transition-colors">Sign Up</a>
+        <a href="#features" class="text-xs text-gray-400 hover:text-blue-600 transition-colors">Features</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
